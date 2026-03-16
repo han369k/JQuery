@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>focus blur</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>focus blur</h1>
+    </header>
+
+    <div class="container">
+        <div style="display: inline-block;">
+            <input type="text" class="card" maxlength="4" style="width: 50px;">
+        </div>
+        <div style="display: inline-block;">
+            <input type="text" class="card" maxlength="4" style="width: 50px;">
+        </div>
+        <div style="display: inline-block;">
+            <input type="text" class="card" maxlength="4" style="width: 50px;">
+        </div>
+        <div style="display: inline-block;">
+            <input type="text" class="card" maxlength="4" style="width: 50px;">
+        </div>
+
+        <br>
+        <label for="">
+            <p>密碼驗證:</p>
+            <input type="text" class="password">
+            <span id="result"></span>
+            <ol>
+                <li>密碼不能空白</li>
+                <li>密碼必須超過六個字</li>
+                <li>密碼必須有數字英文</li>
+                <li>密碼必須要有特殊字元[!@#$%^&*]</li>
+            </ol>
+            <hr>
+            <h3>留言</h3>
+            <textarea name="" id="comment" rows="5" cols="40"></textarea>
+            <p>目前字數: <span id="count">0</span></p>
+        </label>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            // 使用 keyup 可以偵測 Backspace，input 事件偵測內容輸入
+            $('.card').on('input keyup', function (e) {
+                // this 就是原生的 HTML 元素，可以直接用 .value 取值，不用記 .val()
+                let index = $('.card').index(this);
+
+                // 情況 1: 輸入滿 4 碼，自動跳下一格
+                // e.type check 確保只有在 input (輸入內容) 時才往下跳，避免按著某些鍵不放觸發
+                if (e.type === 'input' && this.value.length === 4) {
+                    if (index < 3) {
+                        // 直接用陣列中括號 [] 拿第幾個元素，不用記 .eq()
+                        $('.card')[index + 1].focus();
+                    }
+                }
+
+                // 情況 2: 按下 Backspace (keyCode 8) 且格子是空的，自動跳回上一格
+                if (e.type === 'keyup' && e.keyCode === 8 && this.value.length === 0) {
+                    if (index > 0) {
+                        $('.card')[index - 1].focus();
+                    }
+                }
+            })
+
+            const re1 = /^.+$/;
+            const re2 = /^.{7,}$/;
+            const re3 = /^(?=.*[a-zA-Z])(?=.*\d)/;
+            const re4 = /[!@#$%^&*]/;
+
+
+
+            $('.password').on('blur', function () {
+                const isValid1 = re1.test($(this).val());
+                const isValid2 = re2.test($(this).val());
+                const isValid3 = re3.test($(this).val());
+                const isValid4 = re4.test($(this).val());
+
+                if (!isValid1) {
+                    $('#result').text('密碼不得為空').css('color', 'red');
+                } else if (!isValid2) {
+                    $('#result').text('密碼必須超過六個字').css('color', 'red');
+                } else if (!isValid3) {
+                    $('#result').text('密碼必須有數字英文 (同時包含至少一個字母與一個數字)').css('color', 'red');
+                } else if (!isValid4) {
+                    $('#result').text('密碼必須要有特殊字元 [!@#$%^&*]').css('color', 'red');
+                } else {
+                    $('#result').text('格式正確').css('color', 'green');
+                }
+            })
+
+            $('#comment').on('keyup', function () {
+                let commentLength = $(this).val().length;
+                $('#count').text(commentLength);
+            })
+
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

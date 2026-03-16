@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab03</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        table {
+            width: 500px;
+            height: 500px;
+            border: 1px solid black;
+        }
+
+        td {
+            width: 90px;
+            height: 90px;
+            border: 1px solid black;
+        }
+
+        .box {
+            width: 50px;
+            height: 50px;
+            background-color: pink;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            /* 主軸置中 */
+            justify-content: center;
+        }
+
+        .box2 {
+            width: 25px;
+            height: 25px;
+            background-color: blue;
+            border-radius: 50%;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Tree Traversal</h1>
+    </header>
+    <div class="container">
+        <table>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="not"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td class="not">
+                    <div class="box">
+                        <div class="box2"></div>
+                    </div>
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="not"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="not"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="not"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function () {
+            // code
+            $('td').on("click", function () {
+                // children()
+                // $(this).children().children('.box2').css('background', 'lightblue');
+                // $(this).find('.box2').css('background', 'green');
+
+                // next()
+                // $(this).next().css('background', 'pink');
+                // $(this).nextAll().css('background', 'pink');
+                // $(this).nextUntil('.not').css('background', 'pink');
+
+                // prev()
+                // $(this).prev().css('background', 'pink');
+                // $(this).nprevAll().css('background', 'pink');
+                // $(this).prevUntil('.not').css('background', 'pink');
+
+                // $(this).next().css('background', 'pink');
+                // $(this).prev().css('background', 'lightblue');
+                // $(this).css('background', 'white')
+                // .next().css('background', 'pink')
+                // .prev().prev().css('background', 'lightblue');// 寫在一起要寫兩次
+
+                // end
+                // $(this).css('background', 'white')
+                //     .next().css('background', 'pink')
+                //     .end()
+                //     .prev().css('background', 'lightblue');
+
+                // siblings()
+                $(this).css('background', 'white').siblings().css('background', 'pink');
+            })
+
+            $('.box').on('click', function () {
+                // $(this).parent().css('background', 'pink');
+                // $(this).parent().parent().css('background', 'pink');
+                // console.log($(this).parents());
+                // $(this).closest('tr').css('background', 'pink');
+            })
+
+
+
+        })
+    </script>
+</body>
+
+</html>

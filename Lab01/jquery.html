@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+    <script></script>
+</head>
+
+<body>
+    <header>
+        <h1>jQuery</h1>
+    </header>
+    <div class="container">
+        <h3 id="target">jQuery</h3>
+        <h3 class="target">jQuery</h3>
+        <h3 class="target">jQuery</h3>
+        <h3 class="target">jQuery</h3>
+    </div>
+    <!-- <script src="../jquery-4.0.0.js"></script> -->
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        // JavaScript code
+
+        // jquery ready 方法 等到頁面載入後再執行程式碼
+        // jQuery(document).ready(function(){
+        $(document).ready(function () {
+            $(`#target`).on(`mouseenter`, function () {
+                $(`#target`).css(`color`, `lightgreen`);
+            })
+            $(`#target`).on(`mouseleave`, function () {
+                $(`#target`).css(`color`, ``);
+            })
+
+            $(`.target`).on(`mouseover`, function () {
+                $(this).css(`color`, `pink`);
+            })
+
+            $(`.target`).on(`mouseout`, function () {
+                $(this).css(`color`, `black`);
+            })
+            /**
+             *  jquery.html:44 Uncaught ReferenceError: $ is not defined
+             *  看到這個第一時間先看套件路徑有沒有問題
+             * */
+        })
+    </script>
+</body>
+
+</html>

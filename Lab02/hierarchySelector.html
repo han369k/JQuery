@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hierarchy Selector</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>階層選擇器 Hierarchy Selector</h1>
+    </header>
+    <div class="container">
+        <div id="div">
+            <p>child p</p>
+            <div>
+                <p>desceant p</p>
+                <p>desceant p</p>
+            </div>
+        </div>
+        <p>next p</p>
+        <p>sibling p</p>
+        <hr>
+        <button id="gt">div>p</button>
+        <button id="space">div p</button>
+        <button id="plus">div p</button>
+        <button id="wave">div p</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function () {
+            // code
+            $('#gt').on('click', () => {
+                $('#div>p').css('background', 'pink');
+            })
+            $('#space').on('click', () => {
+                $('#div p').css('background', 'lightblue');
+            })
+            $('#plus').on('click', function () {
+                $('#div+p').css('background', 'yellow');
+            })
+            $('#wave').on('click', function () {
+                $('#div~p').css('background', 'green');
+            })
+        })
+    </script>
+
+</body>
+
+</html>

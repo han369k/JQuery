@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab05</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        ul.menu {
+            list-style: none;
+            padding: 0;
+            margin: 30px;
+            display: flex;
+        }
+
+        ul.menu>li {
+            position: relative;
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+        }
+
+        .submenu {
+            list-style: none;
+            background-color: lightgray;
+            color: black;
+            position: absolute;
+            margin: 0;
+            padding: 0;
+            border: 1px solid #fff;
+            width: 100px;
+            left: 0;
+            top: 45px;
+            display: none;
+        }
+
+        .card-wrap {
+            display: flex;
+        }
+
+        .card {
+            width: 200px;
+            border: 1px solid lightgray;
+            border-radius: 10px;
+            position: relative;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+
+        .detail {
+            background-color: #333;
+            color: #fff;
+            width: 200px;
+            padding: 15px;
+            position: absolute;
+            left: 0;
+            bottom: -120px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>滑鼠事件範例</h1>
+    </header>
+    <div class="container">
+        <ul class="menu">
+            <li>
+                課程介紹
+                <ul class="submenu">
+                    <li>JAVA班</li>
+                    <li>C#班</li>
+                    <li>AI班</li>
+                </ul>
+            </li>
+            <li>
+                作品展示
+                <ul class="submenu">
+                    <li>學員作品</li>
+                    <li>專題成果</li>
+                </ul>
+            </li>
+        </ul>
+        <hr>
+        <div class="card-wrap">
+
+            <div class="card">
+                <div class="content">
+                    <h3>商品A</h3>
+                    <p>$999</p>
+                </div>
+                <div class="detail">
+                    限時優惠8折
+                </div>
+            </div>
+            <div class="card">
+                <div class="content">
+                    <h3>商品B</h3>
+                    <p>$1999</p>
+                </div>
+                <div class="detail">
+                    熱銷商品
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(function () {
+            // code
+            // 清單效果
+            $('.menu >li').mouseenter(function () {
+                $(this).find('.submenu').slideDown(250);
+            })
+            $('.menu >li').mouseleave(function () {
+                $(this).find('.submenu').slideUp(250);
+            })
+
+            // 商品效果
+            $('.card').mouseenter(function () {
+                $(this).find('.detail').css('bottom', 0);
+            })
+            $('.card').mouseleave(function () {
+                $(this).find('.detail').css('bottom', -120);
+            })
+        })
+    </script>
+</body>
+
+</html>

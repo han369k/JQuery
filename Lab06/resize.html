@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab06</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        .resize {
+            width: 600px;
+            position: absolute;
+        }
+
+        img {
+            width: 600px;
+            position: absolute;
+        }
+
+        p {
+            width: 500px;
+            border: 2px solid black;
+            padding: 20px;
+            margin: 20px;
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Resize Event</h1>
+    </header>
+
+    <div class="container">
+        <p></p>
+        <div class="resize">
+            <img src="https://scontent-tpe1-1.xx.fbcdn.net/v/t39.30808-6/490455930_10162509143622505_6821524898031408593_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_ohc=tgL1gyIJhfsQ7kNvwFAZHTj&_nc_oc=AdkXXd6BW1_BzGAH4bjYoPMjd0QNL7KRFUYZq6HQes2KAlMlsLYEIHzJ03MbbcYvQJ8&_nc_zt=23&_nc_ht=scontent-tpe1-1.xx&_nc_gid=ukugJmxplqiPgYete5jALQ&_nc_ss=8&oh=00_AfyecNWhGOAh7gz_i5QaQO4PhApfl4HFMAWXHf7DF-JyPQ&oe=69BD2E93"
+                alt="羅技">
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            // code
+            let p = $('p');
+            p.text(
+                `innerWidth():${p.innerWidth()},
+            outterWidth():${p.outerWidth()},
+            innerHeight():${p.innerHeight()},`);
+
+            /**
+             * Resize 事件就是只要動到視窗大小就會觸發
+             * */
+            function resizeImg() {
+                let divWidth = $('.resize').width();
+                let divHeight = $('.resize').height();
+                let windowWidth = $(window).width();
+                let windowHeight = $(window).height();
+                let left = (windowWidth - divWidth) / 2;
+                let top = (windowHeight - divHeight) / 2;
+                $('.resize').css({
+                    left: left,
+                    top: top
+                })
+            }
+
+            $(window).resize(resizeImg);
+            // 網頁初始載入時先執行一次置中
+            // resizeImg();
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

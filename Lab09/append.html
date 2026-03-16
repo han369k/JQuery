@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab09</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        table {
+            width: 500px;
+            border: 2px solid black;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>append() prepend() after() before()</h1>
+    </header>
+
+    <div class="container">
+        <button id="append">append</button>
+        <button id="appendTo">appendTo</button>
+        <button id="prepend">prepend</button>
+        <button id="prependTo">prependTo</button>
+        <button id="after">after</button>
+        <button id="before">before</button>
+        <button id="insertAfter">insertAfter</button>
+        <button id="insertbefore">insertBefore</button>
+        <button id="empty">empty</button>
+        <button id="remove">remove</button>
+        <hr>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="move">
+                    <td>0 Gary</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            let i = 1;
+
+            // append 會在元素內部的最後面插入內容
+            $('#append').click(function () {
+                let content = `
+                <tr>
+                    <td>${i} append</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                </tr>
+                `;
+                $('tbody').append(content);
+                i++;
+            })
+
+            // appendTo 會把指定的元素移動並插入到目標內部的最後面
+            $('#appendTo').click(function () {
+                $('#move').appendTo('tbody');
+            })
+
+            // prepend 會在元素內部的最前面插入內容
+            $('#prepend').click(function () {
+                let content = `
+                <tr>
+                    <td>${i} prepend</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                    </tr>
+                    `;
+                $('tbody').prepend(content);
+                i++;
+            })
+
+            // prependTo 會把指定的元素移動並插入到目標內部的最前面
+            $('#prependTo').click(function () {
+                $('#move').prependTo('tbody');
+            })
+
+            // after 會在元素外部的後面插入內容
+            $('#after').click(function () {
+                $('#move').after(`
+                <tr>
+                    <td>${i} prepend</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                    </tr>
+                    `);
+                i++;
+            })
+
+            // insertAfter 會把指定的元素移動並插入到目標外部的後面
+            $('#insertAfter').click(function () {
+                $(`
+                <tr>
+                    <td>${i} prepend</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                    </tr>
+                    `).insertAfter('#move');
+                i++;
+            })
+
+            // before 會在元素外部的前面插入內容
+            $('#before').click(function () {
+                $('#move').before(`
+                <tr>
+                    <td>${i} prepend</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                    </tr>
+                    `);
+                i++;
+            })
+
+            // inserBefore 會把指定的元素移動並插入到目標外部的前面
+            $('#insertbefore').click(function () {
+                $(`
+                <tr>
+                    <td>${i} prepend</td>
+                    <td>garylee@ispan.com</td>
+                    <td>03-4533013</td>
+                    </tr>
+                    `).insertBefore('#move');
+                i++;
+            })
+
+            // empty 會把表格清空
+            $('#empty').click(function () {
+                $('tbody').empty();
+            })
+
+            // remove 會把整個表格移除
+            $('#remove').click(function () {
+                $('tbody').remove();
+            })
+
+        })
+
+    </script>
+
+    </div>
+
+</body>
+
+</html>

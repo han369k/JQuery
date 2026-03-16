@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>basic filter</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>basic filter</h1>
+    </header>
+    <div class="container">
+        <ul>
+            <li></li>
+            <li></li>
+            <li id="list"></li>
+            <li class="list"></li>
+            <li class="list"></li>
+            <li class="list"></li>
+        </ul>
+
+        <ul>
+            <li></li>
+            <li></li>
+            <li id="list"></li>
+            <li class="list"></li>
+            <li class="list"></li>
+            <li class="list"></li>
+        </ul>
+
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facere corrupti, quas fuga facilis veritatis cumque
+            mollitia. Saepe, id provident. Mollitia modi iusto accusamus labore rerum facere dignissimos aliquid atque
+            deserunt.</p>
+
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium blanditiis libero beatae quia sed, natus
+            sint error. Expedita tempore, in hic suscipit doloremque sunt nobis. Eum officiis cum possimus soluta!</p>
+
+        <p><span>EEIT215</span>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quia qui iste, commodi
+            excepturi vel adipisci fugit maxime iure! Est blanditiis doloribus possimus cum iste omnis ex temporibus
+            doloremque iusto exercitationem.</p>
+
+        <p></p>
+        <br>
+        <div>
+            <input type="checkbox" name="checkboxGroup" value="1">1
+            <input type="checkbox" name="checkboxGroup" value="1">2
+            <input type="checkbox" name="checkboxGroup" value="1" disabled>3
+        </div>
+        <div>
+            <input type="checkbox" name="riadoGroup" value="A">A
+            <input type="checkbox" name="riadoGroup" value="B" disabled>B
+        </div>
+        <br>
+        <button id="checked">:checked</button>
+        <button id="disabled">:disabled</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+
+        $(function () {
+            // basic filter
+            console.log($('h1'));
+            console.log($('#list'));
+            console.log($('.list'));
+            console.log($('h1,li'));
+            console.log($('*'));
+
+            // // filter
+            // // :eq(n) n從開始
+            // $('li:eq(1)').css('background', 'pink');
+            // // lt 索引值小於
+            // $('li:lt(3)').css('background', 'blue');
+            // // gt 索引值大於
+            // $('li:gt(3)').css('background', 'red');
+            // // not
+            // $('li:not(.not)').css('background', 'yellow');
+
+            // 內文選擇器
+            $('p:contains("Hello")').css('background', 'pink');
+            $('p:has(span)').css('background', 'lightblue');
+            $('p:empty').text('empty text');
+
+            // 子元素選擇器
+            $('li:first-child').css('background', 'pink');
+            $('li:last-child').css('background', 'pink');
+            // nth-child(n) n從1開始
+            $('li:nth-child(2)').css('background', 'yellow');
+
+            //表單選擇器
+            $('#checked').on('click', function () {
+                console.log($(':checked'))
+            })
+            $('#disabled').on('click', function () {
+                console.log($(':disabled'))
+            })
+
+            // filtering
+            $('li').eq(3).css('background', 'green');
+
+            // index() 取出元素索引值
+            $('li').on('mouseenter', function () {
+                console.log($(this).index());
+            })
+        })
+    </script>
+
+
+
+
+</body>
+
+</html>

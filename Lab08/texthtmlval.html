@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab08</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>text() html() val()</h1>
+    </header>
+
+    <div class="container">
+        <h3 id="source">Hello JQuery</h3>
+        <h3 id="target"></h3>
+        <button id="getText">get text</button>
+        <button id="setText">set text</button>
+        <hr>
+        <p><b>click</b> to <span>change</span>the html</p>
+        <button id="setHtml">setHtml</button>
+        <hr>
+        <input type="number" id="value1">
+        <select name="" id="operand">
+            <option value="+" id="addition">+</option>
+            <option value="-" id="subtraction">-</option>
+            <option value="*" id="multiplication">*</option>
+            <option value="/" id="division">/</option>
+        </select>
+        <input type="number" id="value2">
+        <button id="equal">=</button>
+        <!-- <span id="result">Ans</span> -->
+        <input type="text" readonly id="result">
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            $('#getText').click(function () {
+                console.log($('#source').text());
+            })
+
+            $('#setText').click(function () {
+                $('#target').text('set Text');
+            })
+
+            $('p').one('click', function () {
+                let htmlContent = $('p').html();
+                $(this).text(htmlContent);
+            })
+
+            // 幫 setHtml 按鈕加上點擊事件
+            $('#setHtml').click(function () {
+                $('p').html('<h1><b>Set</b><br>html</h1>');
+            })
+
+            // .val()
+            // calculator trainnig
+            // .val() 接收到的value是String 要強制轉型
+            // seletor 直接取值就好
+            $('#equal').click(function () {
+                let value1 = parseInt($('#value1').val());
+                let value2 = parseInt($('#value2').val());
+                let operand = $('#operand').val();
+                let result;
+
+                // 防呆
+                if (isNaN(value1) || isNaN(value2)) {
+                    $('#result').val('請輸入數字');
+                    return;
+                }
+
+
+                switch (operand) {
+                    case '+':
+                        result = value1 + value2;
+                        break;
+                    case '-':
+                        result = value1 - value2;
+                        break;
+                    case '*':
+                        result = value1 * value2;
+                        break;
+                    case '/':
+                        result = value1 / value2;
+                        break;
+                }
+
+                // $('#result').text(result);
+
+                if (result === Infinity || result === -Infinity) {
+                    if (value2 === 0) {
+                        $('#result').val('除數不得為0');
+                    } else {
+                        $('#result').val('計算結果超過極限');
+                    }
+                } else if (isNaN(result)) {
+                    $('#result').val('無效的運算');
+                } else {
+                    $('#result').val(result);
+                }
+
+            })
+
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>attrpropaddClass</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        img {
+            width: 300px;
+            height: 100px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            transition: 0.5s;
+        }
+
+        .box.active {
+            background-color: pink;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>attr() prop () addClass()</h1>
+    </header>
+
+    <div class="container">
+        <img src="https://www.shutterstock.com/image-photo/best-view-sunset-high-place-600nw-2616617977.jpg"
+            alt="it's a views" id="img" title="風景">
+        <br>
+        <button id="getAttr">get attr</button>
+        <button id="setAttr">set attr</button>
+        <hr>
+        <input type="checkbox" id="checkbox"> 同意條款
+        <br>
+        <button id="confirm" disabled>confirm</button>
+        <br>
+        <button id="getProp">get prop</button>
+        <button id="setProp">set prop</button>
+        <br>
+        <hr>
+        <div class="box"></div>
+        <button id="addClass">addClass</button>
+        <button id="removeClass">removeClass</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            // 取得行內屬性
+            $('#getAttr').click(function () {
+                console.log(`img-alt:${$('#img').attr('alt')}, img-title: ${$('#img').attr('title')}`);
+            })
+            // 設定行內屬性
+            $('#setAttr').click(function () {
+                $('#img').attr({
+                    src: "",
+                    title: 'null'
+                })
+            })
+
+            // prop() 固有屬性 check disabled readonly
+            // 取得 checkbox 的打勾狀態 (會回傳 true 或 false)
+            $('#getProp').click(function () {
+                console.log($('#checkbox').prop('checked'));
+            })
+
+            // 設定 checkbox 強制為打勾狀態
+            $('#setProp').click(function () {
+                $('#checkbox').prop('checked', true);
+            })
+
+            // 監聽 checkbox 的點擊事件，動態切換 confirm 按鈕的 disabled 狀態
+            $('#checkbox').click(function () {
+                console.log($('#checkbox').prop('checked'));
+                $('#confirm').prop('disabled', !$(this).prop('checked'));
+            })
+
+            // addClass
+            $('#addClass').click(function () {
+                $('.box').addClass('active');
+            })
+
+            $('#removeClass').click(function () {
+                $('.box').removeClass('active');
+            })
+
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Jquery Event</h1>
+    </header>
+
+    <div class="container">
+        <button id="btn">button</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            // 第一種寫法 jq綁定事件
+            // $('#btn').on('click', () => {
+            // console.log('click');
+            // }
+
+            // 第二種寫法
+            $('#btn').mouseenter(function () {
+                console.log('hello');
+            })
+
+
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

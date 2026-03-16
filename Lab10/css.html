@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab10</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        .target {
+            width: 100px;
+            height: 100px;
+            border: 2px solid black;
+            position: absolute;
+            top: 0px;
+            left: 0px;
+
+        }
+
+        .circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .wrap {
+            width: 800px;
+            height: 400px;
+            position: relative;
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>css()</h1>
+    </header>
+
+    <div class="container">
+        <div class="wrap">
+            <div class="target"></div>
+        </div>
+        <hr>
+        <div class="circle" style="background-color: red;"></div>
+        <div class="circle" style="background-color: orange;"></div>
+        <div class="circle" style="background-color: yellow;"></div>
+        <div class="circle" style="background-color: green;"></div>
+        <div class="circle" style="background-color: blue;"></div>
+        <div class="circle" style="background-color: blueviolet;"></div>
+        <div class="circle" style="background-color: purple;"></div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            /**
+             *  css('樣式名稱', '樣式值') 設定
+             *  css('樣式名稱') 取得
+             *  css({
+             *      '樣式名稱1': '樣式值1',
+             *      '樣式名稱2': '樣式值2',
+             * })
+             * 
+             *  上 38 top -
+             *  下 40 top +
+             *  左 37 left -
+             *  右 39 left +
+            */
+            $('.circle').mouseenter(function () {
+                let color = $(this).css('background-color');
+                // console.log(color);
+                $('.target').css('background-color', color);
+            })
+
+            document.onkeydown = function (e) {
+                switch (e.keyCode) {
+                    case 39: {
+                        if (parseInt($('.target').css('left')) < 700) {
+                            $('.target').css({
+                                left: '+=30',
+                                background: 'lightblue'
+                            });
+                            break;
+                        } break;
+                    } case 37: {
+                        if (parseInt($('.target').css('left')) > 0) {
+                            $('.target').css({
+                                left: '-=30',
+                                background: '#B8860B'
+                            });
+                            break;
+                        } break;
+                    } case 38: {
+                        if (parseInt($('.target').css('top')) > 0) {
+                            $('.target').css({
+                                top: '-=30',
+                                background: '#556B2F'
+                            });
+                            break;
+                        } break;
+                    } case 40: {
+                        if (parseInt($('.target').css('top')) < 300) {
+                            $('.target').css({
+                                top: '+=30',
+                                background: '#FF00FF'
+                            });
+                            break;
+                        } break;
+                    }
+
+                }
+            }
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

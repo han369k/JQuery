@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>note plus</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        table {
+            width: 500px;
+            border: 2px solid black;
+            text-align: center;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>note plus</h1>
+    </header>
+
+    <div class="container">
+        <input type="text" placeholder="請輸入姓名" id="inputName">
+        <input type="text" placeholder="請輸入內容" id="inputContent">
+        <button id="add">add</button>
+        <p>未完成事項: <span id="uncompleted">0</span></p>
+        <p>已完成事項: <span id="completed">0</span></p>
+        <table id="note">
+            <thead>
+                <tr>
+                    <th><input type="checkbox"></th>
+                    <th>Name</th>
+                    <th>Content</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <!-- <tbody>
+                <tr>
+                    <td><input type="checkbox" name="" id=""></td>
+                    <td><input type="text" readonly></td>
+                    <td><input type="text" readonly></td>
+                    <td><button>edit</button><button>del</button></td>
+                </tr>
+            </tbody> -->
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            /**
+             *  1. insert
+             *      User inputs name and content, then adds them to the table.
+             *      Increment the uncompleted item count in the span tag by 1.
+             *  2. delete
+             *      Click to delete the row, with a confirmation prompt.
+             *  3. update
+             *      Click the edit button to remove the readonly attribute from the input, allowing modification.
+             *      The button text changes to "save". After clicking "save",
+             *      the input tag becomes readonly again.
+             *  4. check
+             *      1. If the row's checkbox is checked (true), change the row's background color and update the completed items count in the p tag.
+             *      2. If all checkboxes in the tbody are checked, the header checkbox should also be checked automatically.
+             *      3. Clicking the header checkbox toggles the checked state of all checkboxes in the tbody.
+            */
+
+            let uncompleted = 0;
+            let completed = 0;
+
+            $('#add').click(function () {
+                let inputName = $('#inputName').val();
+                let inputContent = $('#inputContent').val();
+                let content = `
+                <tr>
+                    <td><input type="checkbox" name="" id=""></td>
+                    <td><input type="text" readonly value="${inputName}"></td>
+                    <td><input type="text" readonly value="${inputContent}"></td>
+                    <td><button>edit</button><button>del</button></td>
+                </tr>
+                `;
+                $('#note').append(content);
+
+                uncompleted++;
+                $('#uncompleted').text(uncompleted);
+            })
+
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>
