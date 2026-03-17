@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab11</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>星星評分</h1>
+    </header>
+
+    <div class="container">
+        <div id="star">
+            <img src="./img/star.gif" alt="" class="star">
+            <img src="./img/star.gif" alt="" class="star">
+            <img src="./img/star.gif" alt="" class="star">
+            <img src="./img/star.gif" alt="" class="star">
+            <img src="./img/star.gif" alt="" class="star">
+        </div>
+        <br>
+        <h3>目前<span id="count">0</span>顆星</h3>
+        <button id="reset">重置星星</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            /**
+             *  1. 星星移入移出功能
+             *      當使用者滑鼠移入星星時該顆星星換色
+             *      換色邏輯1到該顆星星換色
+             *      連動h3標籤星星數量文字
+             *  2. 星星點擊功能
+             *      使用者決定星星灀亮點擊後 固定星星圖案
+             *      連動h3標籤最後選擇星星數量
+             *  3. 重置星星功能
+            */
+
+            let flag = false; // 宣告布林值開關，預設為 false (未鎖定)
+
+            $('#star').on('mouseenter', '.star', function () {
+                if (flag) return; // 如果已經點擊過 (flag 為 true)，就直接跳出，不再執行移入效果
+
+                // 透過索引值迴圈的方式
+                // for (let i = 0; i <= $(this).index(); i++) {
+                //     $(`#star .star:eq(${i})`).attr('src', './chngstar.gif');
+                // }
+
+
+                // 找出自己前面所有的星星，並把自己也加進去，然後一次性全部換圖
+                $(this).prevAll().addBack().attr('src', './img/chngstar.gif');
+
+                // 移入時動態更改 count 的 span 標籤
+                $('#count').text($(this).index() + 1);
+            })
+
+            $('#star').on('mouseleave', '.star', function () {
+                if (flag) return; // 如果已經點擊過 (flag 為 true)，就直接跳出，不執行移出變灰的效果
+
+                // 修正檔名，並選取所有星星讓它們一口氣變回灰色
+                $('#star .star').attr('src', './img/star.gif');
+
+                // 移出時將數量歸零
+                $('#count').text(0);
+            })
+
+            // 點擊事件獨立出來，並動態取得是第幾顆星星
+            $('#star').on('click', '.star', function () {
+                // 點擊後把布林值改成 true，從此關閉移入移出功能
+                flag = true;
+            })
+
+            $('#reset').click(function () {
+                flag = false; // 重置時將布林值改回 false，解除鎖定
+                $('#star').find('.star').attr('src', './img/star.gif');
+                $('#count').text(0);
+            })
+
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

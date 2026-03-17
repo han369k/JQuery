@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- TODO: 之後要在表頭加上一鍵全選的 checkbox -->
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>note plus</title>
     <style>
+        /* TODO: 調整按鈕的 hover 顏色 */
+
         body {
             font-size: 17px;
             font-family: Arial, Helvetica, sans-serif;
@@ -87,25 +90,53 @@
 
             let uncompleted = 0;
             let completed = 0;
+            // TODO: 實作刪除 (delete) 的功能
 
+
+            // add
             $('#add').click(function () {
-                let inputName = $('#inputName').val();
-                let inputContent = $('#inputContent').val();
+                let inputName = $('#inputName').val().trim(); // trim 去除前後空白
+                let inputContent = $('#inputContent').val().trim();
                 let content = `
                 <tr>
                     <td><input type="checkbox" name="" id=""></td>
-                    <td><input type="text" readonly value="${inputName}"></td>
-                    <td><input type="text" readonly value="${inputContent}"></td>
-                    <td><button>edit</button><button>del</button></td>
+                    <td><input type="text" readonly value="${inputName}" class="name"></td>
+                    <td><input type="text" readonly value="${inputContent}" class="content"></td>
+                    <td><button class="edit">edit</button><button class="del">del</button></td>
                 </tr>
                 `;
                 $('#note').append(content);
 
                 uncompleted++;
                 $('#uncompleted').text(uncompleted);
+            });
+
+            $('#edit').click(function () {
+                $('#name').removeAttr('readonly')
+                $('#content').removeAttr('readonly')
+                $('#edit').text('save')
             })
 
+            // edit
+            // 使用事件委派 (Event Delegation) 處理動態新增的按鈕點擊事件
+            // 在on中綁定所有的子元素 class edit
+            $('#note').on('click', '.edit', function () {
+                // 這裡用尋訪元素 找到tr後找到
+                let inputs = $(this).closest('tr').find('input[type="text"]');
+                if ($(this).text() === 'edit') {
+                    inputs.removeAttr('readonly');
+                    $(this).text('save');
+                } else {
+                    inputs.prop('readonly', true);
+                    $(this).text('edit');
+                }
+            })
+
+            // check
+
+            // delete
         })
+
     </script>
 
     </div>

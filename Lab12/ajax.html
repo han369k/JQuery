@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab12</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>AJAX</h1>
+    </header>
+
+    <div class="container">
+        <button id="ajax">ajax</button>
+        <select id="regionSelect">
+            <option value="all">全部縣市</option>
+        </select>
+        <table>
+            <thead>
+                <tr>
+                    <th>縣市</th>
+                    <th>時間</th>
+                    <th>天氣狀態</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+
+        </table>
+    </div>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            /**
+             *  jquery $.ajax();
+             *  javascript fetch()
+             *  axios api
+             * 
+             *  url: 必須要設定
+             *  contentType: String>csv/json
+             *  data:
+             *  type: POST GET PUT DELETE
+             *  success: 函數
+             *  error: 函數
+            */
+            let url = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=CWB-BB672851-5F02-497F-84B1-F76358D9D28E";
+            let weatherData = []; // 用來儲存取得的氣象資料
+
+            $('#ajax').click(() => {
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function (response) {
+                        weatherData = response.records.location;
+
+                        // 建立下拉式選單選項
+                        $('#regionSelect').empty().append('<option value="all">全部縣市</option>');
+                        $.each(weatherData, function (index, ele) {
+                            $('#regionSelect').append(`<option value="${ele.locationName}">${ele.locationName}</option>`);
+                        });
+
+                        renderTable(weatherData);
+                    }
+                })
+            })
+
+            // 監聽下拉式選單變化，進行資料篩選
+            $('#regionSelect').change(function () {
+                let selectedRegion = $(this).val();
+
+                if (selectedRegion === 'all') {
+                    renderTable(weatherData);
+                } else {
+                    // 使用 jQuery 的 $.grep 來篩選符合條件的陣列元素
+                    let filteredData = $.grep(weatherData, function (ele) {
+                        return ele.locationName === selectedRegion;
+                    });
+                    renderTable(filteredData);
+                }
+            });
+
+            // 將產生表格的邏輯獨立成一個 Function
+            function renderTable(data) {
+                $('tbody').empty(); // 清空現有表格內容
+                $.each(data, function (index, ele) {
+                    $('tbody').append(`
+                        <tr>
+                            <td>${ele.locationName}</td>
+                            <td>${ele.weatherElement[0].time[0].startTime}</td>
+                            <td>${ele.weatherElement[0].time[0].parameter.parameterName}</td>
+                        </tr>
+                    `);
+                });
+            }
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>

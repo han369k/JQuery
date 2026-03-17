@@ -144,10 +144,16 @@
 
             // 商品效果
             $('.card').mouseenter(function () {
-                $(this).find('.detail').css('bottom', 0);
+                // $(this).find('.detail').css('bottom', 0);
+                $(this).find('.detail').animate({
+                    bottom: 0
+                }, 300)
             })
             $('.card').mouseleave(function () {
-                $(this).find('.detail').css('bottom', -120);
+                // $(this).find('.detail').css('bottom', -120);
+                $(this).find('.detail').animate({
+                    bottom: -120
+                }, 300)
             })
         })
     </script>

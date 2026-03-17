@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab12</title>
+    <style>
+        body {
+            font-size: 17px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+        }
+
+        header {
+            background-color: black;
+            color: lightgreen;
+            padding: 20px;
+            text-align: center;
+        }
+
+        div.container {
+            width: 90%;
+            margin: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>each() inArray() map() grep() data()</h1>
+    </header>
+
+    <div class="container">
+        <table>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+        </table>
+
+        <button class="btn" data-name="大古翔平" data-age="31" data-team="日本隊">大古翔平</button>
+        <button class="btn" data-name="陳傑憲" data-age="32" data-team="中華隊">陳傑憲</button>
+        <div id="target"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            let arr = ['EEIT215', 'jQuery', 'F202'];
+            $.each(arr, function (index, ele) {
+                console.log(index);
+                console.log(ele);
+            })
+
+            let sum = 0
+            $('td').each(function () {
+                sum += parseInt($(this).text());
+            })
+
+            console.log(sum);
+
+            let arr2 = [1, 2, 3, 4, 5, 6];
+            console.log($.inArray(27, arr2));
+
+            class Product {
+                constructor(name, category) {
+                    this.name = name;
+                    this.category = category;
+                }
+            }
+
+            let products = [
+                new Product('蘋果', '蔬菜')
+                , new Product('玉米', '水果')
+                , new Product('番茄', '水果')
+                , new Product('小黃瓜', '水果')
+                , new Product('草莓', '蔬菜')
+            ];
+
+            // map() 產生一個新array 包含指定元陣列欄位
+            let nameList = $.map(products, function (item, index) {
+                return item.name;
+            })
+
+            console.log(nameList);
+
+            // grep() 回傳依據設定條件回傳新陣列
+            let vegetableList = $.grep(products, function (item, index) {
+                return item.category === "蔬菜";
+            })
+
+            console.log(vegetableList);
+
+            // data()
+            $('.btn').click(function () {
+                let name = $(this).data('name'), age = $(this).data('age'), team = $(this).data('team');
+                $('#target').text(`${name} age is ${age} and team is ${team}`);
+            })
+        })
+    </script>
+
+    </div>
+
+</body>
+
+</html>
